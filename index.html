@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte de prix réutilisable</title>
+<style>
+.pricing-card {
+    max-width: 320px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    text-align: left;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    transition: transform 0.2s ease;
+}
+.pricing-card:hover {
+    transform: scale(1.03);
+}
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.price {
+    font-size: 18px;
+    color: green;
+    margin-bottom: 15px;
+}
+.features {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+.features li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+.btn {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.btn:hover {
+    background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="pricing-container"></div>
+
+<script>
+// Fonction pour créer une carte de prix réutilisable
+function createPricingCard({ title, price, features, buttonText }) {
+    const card = document.createElement("div");
+    card.className = "pricing-card";
+
+    const cardTitle = document.createElement("h2");
+    cardTitle.className = "title";
+    cardTitle.textContent = title;
+
+    const cardPrice = document.createElement("p");
+    cardPrice.className = "price";
+    cardPrice.textContent = price;
+
+    const featureList = document.createElement("ul");
+    featureList.className = "features";
+    features.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        featureList.appendChild(li);
+    });
+
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = buttonText;
+    button.addEventListener("click", () => {
+        alert(`Vous avez choisi : ${title}`);
+    });
+
+    card.appendChild(cardTitle);
+    card.appendChild(cardPrice);
+    card.appendChild(featureList);
+    card.appendChild(button);
+
+    return card;
+}
+
+// Exemple d'utilisation
+const pricingContainer = document.getElementById("pricing-container");
+pricingContainer.appendChild(
+    createPricingCard({
+        title: "Forfait de base",
+        price: "9,99 $/mois",
+        features: [
+            "1 Go de stockage",
+            "Assistance de base",
+            "Toutes les fonctionnalités principales"
+        ],
+        buttonText: "Démarrer l'essai"
+    })
+);
+</script>
+
+</body>
+</html>
